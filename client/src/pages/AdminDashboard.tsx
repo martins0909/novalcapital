@@ -425,7 +425,7 @@ const AdminDashboard: React.FC = () => {
                         )}
                       </td>
                       <td className="text-left">
-                        {pay.status === 'awaiting_confirmation' || pay.status === 'pending' ? (
+                        {pay.status === 'awaiting_confirmation' || pay.status === 'pending' || pay.status === 'Pending' ? (
                           <>
                             <button
                               className="btn btn-xs btn-success mr-2"

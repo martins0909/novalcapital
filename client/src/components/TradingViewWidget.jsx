@@ -3,6 +3,7 @@ import React, { useEffect, useRef, memo, useState } from 'react';
 function TradingViewWidget() {
   const container = useRef(null);
   const [height, setHeight] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 640 ? 140 : 360));
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -24,6 +25,14 @@ function TradingViewWidget() {
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';
     script.type = 'text/javascript';
     script.async = true;
+    script.onload = () => {
+      console.log('TradingView market-overview embed script loaded');
+      setLoadFailed(false);
+    };
+    script.onerror = (err) => {
+      console.error('TradingView market-overview failed to load', err);
+      setLoadFailed(true);
+    };
     script.innerHTML = JSON.stringify({
       colorTheme: 'dark',
       dateRange: '12M',
@@ -96,6 +105,7 @@ function TradingViewWidget() {
     if (container.current) container.current.appendChild(script);
   }, [height]);
 
+
   return (
     <div
       className="tradingview-widget-container"
@@ -113,6 +123,11 @@ function TradingViewWidget() {
       }}
     >
       <div className="tradingview-widget-container__widget"></div>
+      {loadFailed && (
+        <div style={{ padding: 12, color: '#fff', textAlign: 'center' }}>
+          Market widget failed to load. Please check network or TradingView embed availability.
+        </div>
+      )}
       <div className="tradingview-widget-copyright" style={{ textAlign: 'center', color: '#DBDBDB', padding: '8px 0' }}>
         <a href="https://www.tradingview.com/markets/" rel="noopener nofollow" target="_blank"><span className="blue-text">Market summary</span></a><span className="trademark"> by TradingView</span>
       </div>

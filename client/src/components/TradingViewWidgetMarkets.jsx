@@ -1,13 +1,23 @@
-import React, { useEffect, useRef, memo } from 'react';
+import React, { useEffect, useRef, memo, useState } from 'react';
 
 function TradingViewWidget() {
   const container = useRef(null);
 
   useEffect(() => {
     const script = document.createElement('script');
+    const onLoad = () => {
+      console.log('TradingView forex-cross-rates embed script loaded');
+      setLoadFailed(false);
+    };
+    const onError = (err) => {
+      console.error('TradingView forex-cross-rates failed to load', err);
+      setLoadFailed(true);
+    };
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-forex-cross-rates.js';
     script.type = 'text/javascript';
     script.async = true;
+    script.onload = onLoad;
+    script.onerror = onError;
     script.innerHTML = `{
       "colorTheme": "dark",
       "isTransparent": false,
@@ -30,6 +40,8 @@ function TradingViewWidget() {
     if (container.current) container.current.appendChild(script);
   }, []);
 
+  const [loadFailed, setLoadFailed] = useState(false);
+
   return (
     <div
       className="tradingview-widget-container"
@@ -47,6 +59,9 @@ function TradingViewWidget() {
       }}
     >
       <div className="tradingview-widget-container__widget"></div>
+      {loadFailed && (
+        <div style={{ padding: 12, color: '#fff', textAlign: 'center' }}>Forex market widget failed to load.</div>
+      )}
       <div className="tradingview-widget-copyright" style={{ textAlign: 'center', color: '#DBDBDB', padding: '8px 0' }}>
         <a href="https://www.tradingview.com/markets/currencies/" rel="noopener nofollow" target="_blank"><span className="blue-text">Forex market</span></a><span className="trademark"> by TradingView</span>
       </div>

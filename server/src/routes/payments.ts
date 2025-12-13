@@ -117,6 +117,15 @@ router.post('/admin/:id/confirm', authMiddleware, async (req: Request, res: Resp
       return res.status(400).json({ error: 'Payment missing userId' });
     }
     await User.findByIdAndUpdate(payment.userId, { $inc: { balance: payment.amount } });
+    
+    // Update associated transaction status
+    if (payment.transactionId) {
+      await Transaction.findOneAndUpdate(
+        { transactionId: payment.transactionId },
+        { status: 'completed' }
+      );
+    }
+
     res.json(payment);
   } catch (err) {
     res.status(500).json({ error: 'Failed to confirm payment' });
@@ -129,6 +138,15 @@ router.post('/admin/:id/reject', authMiddleware, async (req: Request, res: Respo
   try {
     const { id } = req.params;
     const payment = await Payment.findByIdAndUpdate(id, { status: 'Rejected' }, { new: true });
+    
+    // Update associated transaction status
+    if (payment && payment.transactionId) {
+      await Transaction.findOneAndUpdate(
+        { transactionId: payment.transactionId },
+        { status: 'rejected' }
+      );
+    }
+
     res.json(payment);
   } catch (err) {
     res.status(500).json({ error: 'Failed to reject payment' });
