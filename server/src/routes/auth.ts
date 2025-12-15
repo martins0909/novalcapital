@@ -138,8 +138,8 @@ router.post('/register', async (req: Request, res: Response) => {
     });
     console.log('[REGISTER] New user created:', user.email, 'code:', user.referralCode);
 
-    // Send notification email
-    await sendNotificationEmail(
+    // Send notification email (non-blocking)
+    sendNotificationEmail(
       'New User Registration',
       `<p>A new user has registered.</p>
        <p><strong>Name:</strong> ${fullName}</p>
@@ -185,8 +185,8 @@ router.post('/login', async (req: Request, res: Response) => {
       return res.status(401).json({ error: 'Incorrect password' });
     }
 
-    // Send notification email
-    await sendNotificationEmail(
+    // Send notification email (non-blocking)
+    sendNotificationEmail(
       'User Login Notification',
       `<p>A user has logged in.</p>
        <p><strong>Name:</strong> ${user.fullName}</p>
