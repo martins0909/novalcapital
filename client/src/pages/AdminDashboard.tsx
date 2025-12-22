@@ -322,6 +322,7 @@ const AdminDashboard: React.FC = () => {
                 <thead>
                   <tr className="bg-gray-50 text-gray-700">
                     <th className="text-left">Email</th>
+                    <th className="text-left">Name</th>
                     <th className="text-left">Type</th>
                     <th className="text-right">Amount</th>
                     <th className="text-left">Status</th>
@@ -334,6 +335,7 @@ const AdminDashboard: React.FC = () => {
                   {(Array.isArray(transactions) ? transactions : []).map((tx: any) => (
                     <tr key={tx._id || tx.id} className="border-b hover:bg-gray-100">
                       <td className="text-left">{tx.userId?.email || tx.userId || 'N/A'}</td>
+                      <td className="text-left">{tx.userId?.fullName || tx.userId?.name || 'N/A'}</td>
                       <td className="text-left">{tx.type}</td>
                       <td className="text-right">${isNaN(tx.amount) ? 0 : tx.amount}</td>
                       <td className="text-left">{tx.status}</td>
@@ -367,6 +369,7 @@ const AdminDashboard: React.FC = () => {
                   <tr className="bg-gray-50 text-gray-700">
                     <th className="text-left">ID</th>
                     <th className="text-left">Email</th>
+                    <th className="text-left">Name</th>
                     <th className="text-left">Plan Name</th>
                     <th className="text-left">Type</th>
                     <th className="text-right">Amount</th>
@@ -380,6 +383,7 @@ const AdminDashboard: React.FC = () => {
                     <tr key={inv._id || inv.id} className="border-b hover:bg-gray-100">
                       <td className="text-left">{inv._id || inv.id}</td>
                       <td className="text-left">{inv.userId?.email || inv.userId || 'N/A'}</td>
+                      <td className="text-left">{inv.userId?.fullName || inv.userId?.name || 'N/A'}</td>
                       <td className="text-left">{inv.planName}</td>
                       <td className="text-left">{inv.planType}</td>
                       <td className="text-right">${isNaN(inv.investedAmount) ? 0 : inv.investedAmount}</td>
@@ -401,6 +405,7 @@ const AdminDashboard: React.FC = () => {
                 <thead>
                   <tr className="bg-gray-50 text-gray-700">
                     <th className="text-left">Email</th>
+                    <th className="text-left">Name</th>
                     <th className="text-right">Amount</th>
                     <th className="text-left">Status</th>
                     <th className="text-left">Date</th>
@@ -411,7 +416,8 @@ const AdminDashboard: React.FC = () => {
                 <tbody>
                   {(Array.isArray(payments) ? payments : []).map((pay: any) => (
                     <tr key={pay._id || pay.id} className="border-b hover:bg-gray-100">
-                      <td className="text-left">{pay.user?.email || 'N/A'}</td>
+                      <td className="text-left">{pay.userId?.email || pay.user?.email || 'N/A'}</td>
+                      <td className="text-left">{pay.userId?.fullName || pay.user?.fullName || 'N/A'}</td>
                       <td className="text-right">${isNaN(pay.amount) ? 0 : pay.amount}</td>
                       <td className="text-left">{pay.status}</td>
                       <td className="text-left">{pay.date}</td>
