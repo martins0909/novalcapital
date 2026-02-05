@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { loadTawk, unloadTawk } from '../utils/tawk';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -29,8 +28,6 @@ const Contact = () => {
       setFormData({ name: '', email: '', subject: '', message: '' });
     }, 3000);
   };
-
-  // Tawk is loaded globally from App.tsx; do not unload on page unmount so widget stays persistent.
 
   return (
     <div className="min-h-screen flex flex-col bg-light-lighter">

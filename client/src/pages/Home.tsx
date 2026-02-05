@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { loadTawk, unloadTawk } from '../utils/tawk';
 import { marketAPI } from '../services/api';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -29,8 +28,6 @@ const Home = () => {
     const id = setInterval(load, 30000);
     return () => { mounted = false; clearInterval(id); };
   }, []);
-
-  // Tawk is loaded globally from App.tsx; do not unload on page unmount so widget stays persistent.
 
   // Hero slider images (served from /public)
   const slides = [
