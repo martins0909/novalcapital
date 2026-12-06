@@ -31,7 +31,7 @@ function App() {
     const timer = setTimeout(() => setAppLoading(false), 1000);
     // Load Smartsupp once for the whole SPA (skip on localhost)
     if (typeof window !== 'undefined' && !/localhost|127\.0\.0\.1/.test(window.location.hostname)) {
-      loadSmartsupp('c6eb15ed9f5f547f04e2d4ecfb7551cb1246c103');
+      loadSmartsupp('ce2712fa6e7b08c2c3209d254aeb7c2e51c5cdd7');
     }
     return () => clearTimeout(timer);
   }, []);
